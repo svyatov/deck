@@ -46,7 +46,7 @@ jobs:
       # osv-scanner exits non-zero on any finding, which is not yet an answer
       # here. The reporter step decides, once it has both scans to compare.
       - name: Scan the target branch
-        uses: google/osv-scanner-action/osv-scanner-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e  # v2.8.0
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428  # v2.8.1
         continue-on-error: true
         with:
           scan-args: |-
@@ -60,7 +60,7 @@ jobs:
         run: git checkout -f "$GITHUB_SHA"
 
       - name: Scan the pull request
-        uses: google/osv-scanner-action/osv-scanner-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e  # v2.8.0
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428  # v2.8.1
         continue-on-error: true
         with:
           scan-args: |-
@@ -73,7 +73,7 @@ jobs:
       # where the reporter writes its report, and writing it is what produces
       # the annotations and the exit status.
       - name: Report what the pull request adds
-        uses: google/osv-scanner-action/osv-reporter-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e  # v2.8.0
+        uses: google/osv-scanner-action/osv-reporter-action@b063649de1d90608953d3544d68935524358a428  # v2.8.1
         with:
           scan-args: |-
             --output=results.sarif
@@ -102,7 +102,7 @@ jobs:
           persist-credentials: false
 
       - name: Scan the repository
-        uses: google/osv-scanner-action/osv-scanner-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e  # v2.8.0
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428  # v2.8.1
         continue-on-error: true
         with:
           scan-args: |-
@@ -112,7 +112,7 @@ jobs:
             ./
 
       - name: Convert the results to SARIF
-        uses: google/osv-scanner-action/osv-reporter-action@a2b667c3c1f146327c5e3ec33cc24173895ae77e  # v2.8.0
+        uses: google/osv-scanner-action/osv-reporter-action@b063649de1d90608953d3544d68935524358a428  # v2.8.1
         with:
           scan-args: |-
             --output=results.sarif
